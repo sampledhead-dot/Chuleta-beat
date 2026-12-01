@@ -1,6 +1,6 @@
 // Service worker de Chuleta Beat: guarda la página para usarla sin conexión.
 // Si cambias index.html, sube también el número de VERSION para que se actualice.
-const VERSION = 'chuleta-beat-v1.10.0-c1';
+const VERSION = 'chuleta-beat-v26.12.0-c1';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'sh-core.js', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png'];
 
 self.addEventListener('install', (e) => {
