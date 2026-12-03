@@ -10,6 +10,7 @@ Chuleta de atajos y recetas para samplers y aparatos (SP-404MKII, MPC Sample con
 - También se distribuye dentro de las apps de Windows, Mac y Android de SH-apps, que se actualizan solas desde este repositorio.
 
 ## Reglas permanentes
+- **Móvil y zoom (regla de todas las apps de Sampled Head, desde 26.12.7)**: toda zona que se pueda ampliar (rejillas, piano roll, formas de onda, secuenciadores…) se amplía pellizcando con dos dedos y se desplaza con dos dedos; un dedo sigue editando. En el móvil (desde 360 px de ancho): una vista cada vez con pestañas grandes abajo, botones de ~44 px, textos de 12 px o más, etiquetas estrechas, lo poco usado tras «⋯ Más» y nada cortado. Probar con tamaños de móvil y gestos de dos dedos. Detalle en la hoja de SH-apps («Móvil y zoom — REGLA»).
 - **Melodee**: en cada actualización de Chuleta Beat, revisar el repositorio keremimo/melodee-sample (CHANGELOG.md y docs/GUIDE.md) por si hay versión nueva o cambios, y actualizar las fichas `mpcm` y `DEVS.mpcm.sub`/`fw` (petición del usuario, 27-11-2026). Última revisada: 0.10.1 (28-11-2026, commit 2e55369; revisada en la 1.8.0).
 - Cada actualización sube la versión (visible en la app y en el nombre de la caché).
 - Entrega numerada en zip (`chuleta-beat-vX.zip` con carpeta `chuleta-beat-vX`), versión standalone de un solo archivo, informe de error `.txt` y esta hoja.
