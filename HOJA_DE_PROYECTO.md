@@ -16,6 +16,14 @@ Chuleta de atajos y recetas para samplers y aparatos (SP-404MKII, MPC Sample con
 - Entrega numerada en zip (`chuleta-beat-vX.zip` con carpeta `chuleta-beat-vX`), versión standalone de un solo archivo, informe de error `.txt` y esta hoja.
 - **Zona segura:** nada interactivo en la franja de la hora, la batería o la cámara: la cabecera usa `env(safe-area-inset-top)`.
 
+## PENDIENTE PARA LA SIGUIENTE VERSIÓN (apuntado el 12-12-2026)
+Hacer en la próxima versión común (la que siga a 26.12.39), antes de subir el número:
+1. **Melodee 0.11.0 → 0.15.1** (preparado, sin publicar): `python3 tools/melodee_015_chuleta.py index.html`. Es idempotente: primero quita `mld11-*`…`mld15-*` y la receta `mld15-r-fill` y luego los vuelve a añadir. Añade 45 fichas `mld11-*`…`mld15-*` (con «Nuevo en Melodee versión 0.1x.y»), la receta `mld15-r-fill` y pone `DEVS.mpcm.sub`/`fw` en «Melodee 0.15.1». Actualiza además 6 fichas antiguas cuyos controles cambiaron: `mld-project` (B1 SAVE, SHIFT + B1 SAVE AS, SHIFT + B2 Autosave), `mld-seq-held` (cada pad lanza y un pad mantenido encadena; el clip espera al final), `mld-seq` (escenas apagadas de serie; patrones → clips, secuencias → escenas), `mld-browser-trim` (K1 START / K2 END), `mld-save-sample` (ya no pide nombre) y `mld-rec-pad` (Record e Input Config en una página). Probado el 12-12-2026 en Chrome headless a 390 y 1280 px sobre la 26.12.39: sin errores, sin ids repetidos y sin recetas rotas.
+2. Revisar de nuevo el CHANGELOG de keremimo/melodee-sample por si hay versiones posteriores a la 0.15.1, y añadirlas.
+3. Añadir la entrada al historial y a las Novedades de la app, pasar «Última revisada» de la regla de Melodee a 0.15.1 y borrar este apartado.
+
+Nota: las fichas antiguas y ScratchHead siguen diciendo «patrón» y «secuencia». La ficha `mld15-clips` explica que se renombraron, así que no hace falta cambiarlas todas.
+
 ## Historial
 - **26.12.39** (12-12-2026): **ScratchHead 1.2** (`tools/scratchhead_chuleta.py`): ficha `sh-kits` (4 kits de serie, banco entero o sonido suelto), receta `sh-kits-rec`, «> CARGAR BANCO ENTERO» en `sh-full-bank`/`sh-pack`, atajo KITS DE SCRATCH en `sh-home` (27 fichas `sh-*`, 7 recetas). **MPC Sample**: ficha `mpc-specs` con los datos técnicos del apéndice de la guía 1.4.0 (`tools/mpc_specs_chuleta.py`, idempotente).
 - **26.12.36** (09-12-2026): **ScratchHead 1.1** (`tools/scratchhead_chuleta.py`): fichas nuevas `sh-full-bank` (CARGAR BANCO con scratchhead-banco.txt: varios bancos a su letra, uno solo al banco del pad elegido) y `sh-fill-bank` (LLENAR BANCO X: CARPETA, 15 .wav por orden), receta `sh-pack` (pack de SP Bank Head en ScratchHead), término «scratchhead-banco.txt (ScratchHead)», `sh-home` con el atajo BANCOS SCRATCHHEAD. 26 fichas `sh-*`, 6 recetas, 7 términos.
