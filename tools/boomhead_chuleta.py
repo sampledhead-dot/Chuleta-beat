@@ -49,8 +49,8 @@ fichas = [
    "Con el firmware 1.4 o posterior: MIDI Config › Dev Enhancements (Beta) › activa Dev Enhancements y Custom Plug-In Support; copia la carpeta «Sampled Head - VST - BoomHead» del zip BoomHead-1.0.0-mpc-akai a «VST2 Plugins» en la raíz de la microSD. Sale al final de FX Select como Knob FX (y en Input FX). Mandos: K1 Drive, K2 Crunch, K3 Boom; con SHIFT: Transients, Damp, Dry/Wet.",
    "MPC Sample con el firmware de Akai.","LEEME.txt (versión Akai)",
    "Lo demás queda fijo en los valores de fábrica (Comp encendido, Medium, 50 Hz). Para el tipo de Drive, la Freq o los presets usa la versión de Melodee.", dev='mpc'),
- F("bh-web","deep-dive",["Toca USB"],["USB"],"Prueba BoomHead en el navegador",
-   "En el portal de Sampled Head, tarjeta BoomHead › Abrir versión web: abre un audio de batería (o la batería de prueba), elige preset, compara con A/B y exporta el WAV procesado. Mismo sonido que el plugin.",
+ F("bh-web","deep-dive",["Toca USB"],["USB"],"BoomHead en el navegador y en las apps",
+   "En el portal de Sampled Head, tarjeta BoomHead › Abrir versión web: abre un audio de batería (o la batería de prueba), elige preset, compara con A/B y exporta el WAV procesado. También va dentro de las apps: TonoPad (sección BoomHead, sobre el sonido de los pads), SampledHead App y CrazyHead (pestaña Boom: en vivo en el máster, en un canal o loop, o procesando un pad o loop). Mismo sonido que el plugin.",
    "","Portal › BoomHead"),
 ]
 recetas = [
