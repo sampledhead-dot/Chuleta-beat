@@ -4,7 +4,7 @@ import json, sys
 P = sys.argv[1]
 s = open(P, encoding='utf-8').read()
 CAT = 'BoomHead (bus de batería)'
-SRC = 'BoomHead 1.0 (Sampled Head)'
+SRC = 'BoomHead 1.1 (Sampled Head)'
 def F(id, tier, combo, buttons, action, goal, context='', ref='', caveat=None, dev='mpcm'):
     e = {"id": id, "dev": dev, "category": CAT, "tier": tier, "combo": combo, "action": action, "goal": goal,
          "context": context, "src": SRC, "ref": ref, "buttons": buttons}
@@ -12,7 +12,7 @@ def F(id, tier, combo, buttons, action, goal, context='', ref='', caveat=None, d
     return e
 fichas = [
  F("bh-install","essential",["Toca USB"],["USB"],"Instala o actualiza BoomHead",
-   "Copia BoomHead-1.0.0-melodee.zip, sin descomprimir, a Melodee/Plugins de la tarjeta, o con la MPC por USB-C abre http://melodee.local › Device › Plug-ins y suelta el zip. Reinicia la MPC (o, desde Melodee 0.10.3, se recarga solo si sustituyes uno anterior).",
+   "Copia BoomHead-1.1.0-melodee.zip, sin descomprimir, a Melodee/Plugins de la tarjeta, o con la MPC por USB-C abre http://melodee.local › Device › Plug-ins y suelta el zip. Reinicia la MPC (o, desde Melodee 0.10.3, se recarga solo si sustituyes uno anterior).",
    "Melodee 0.9 o posterior en la MPC Sample.","LEEME.txt › Instalar"),
  F("bh-insert","essential",["Pulsa MIXER","Pulsa ENCODER"],["MIXER","ENCODER"],"Pon BoomHead en la pista de batería",
    "Es un EFECTO: añádelo a la cadena de efectos de la pista de batería (o de un bus o del master) y entra en él para ver su pantalla. Va bien al principio de la cadena, antes de reverbs y delays.",
@@ -22,7 +22,7 @@ fichas = [
    "Pantalla de BoomHead.","LEEME.txt › Usar",
    "Muchos presets bajan mucho el Trim: es normal, el efecto lleva mucha ganancia dentro."),
  F("bh-pages","essential",["Pulsa −","Pulsa +"],["−","+","K1","K2","K3"],"Páginas de mandos de BoomHead",
-   "− / + cambian la página de K1–K3: 1/5 DRIVE (Drive, Crunch, Damp) · 2/5 ENTRADA (Comp, Tipo, Trim) · 3/5 TRANSIENTS Y SALIDA (Transients, Output, Dry/Wet) · 4/5 BOOM (Boom, Freq, Decay) · 5/5 NOTA Y ESCUCHA (A nota, Escucha).",
+   "− / + cambian la página de K1–K3: 1/5 DRIVE (Drive, Crunch, Damp) · 2/5 ENTRADA (Comp, Tipo, Trim) · 3/5 TRANSIENTS Y SALIDA (Transients, Output, Dry/Wet) · 4/5 BOOM (Boom, Nota, Decay) · 5/5 OCTAVA, HZ Y ESCUCHA (Octava, Freq, Escucha).",
    "Pantalla de BoomHead.","LEEME.txt › Páginas"),
  F("bh-drive","essential",["Pulsa −","Gira K1"],["K1","K2","−"],"Drive: Soft, Medium o Hard",
    "Página 1/5 K1 Drive sube la saturación (la curva de la izquierda se dobla). El tipo está en la página 2/5 K2: SOFT satura suave, MEDIUM limita, HARD recorta y realza los graves. COMP (2/5 K1) aprieta más cuanto más fuerte entra; su barra al lado del piloto enseña cuánto.",
@@ -35,18 +35,18 @@ fichas = [
    "Página 3/5 K1 (−100 % a +100 %), solo por encima de 100 Hz: positivo da más ataque y más cola (barra ámbar); negativo deja algo de ataque y recorta la cola, quita sala (barra azul).",
    "Pantalla de BoomHead, página 3/5.","LEEME.txt › Qué hace cada cosa"),
  F("bh-boom","essential",["Pulsa +","Gira K1","Gira K2"],["+","K1","K2","K3"],"Boom: graves afinados en el bombo",
-   "Página 4/5: K1 Boom mete una resonancia en graves que suena con cada golpe de bombo; K2 Freq la afina de 30 a 90 Hz (la pantalla enseña los Hz y la nota); K3 Decay acorta la cola de los graves y del Boom. El medidor B enseña los graves.",
+   "Página 4/5: K1 Boom mete una resonancia en graves que suena con cada golpe de bombo; K2 Nota la afina por nota de la octava (C, C#, D… B; la pantalla enseña la nota en grande y los Hz debajo); K3 Decay acorta la cola de los graves y del Boom. El medidor B enseña los graves.",
    "Pantalla de BoomHead, página 4/5.","LEEME.txt › Qué hace cada cosa",
    "Con Boom alto y Decay 100 % la cola puede durar mucho: baja Decay si se emborrona."),
- F("bh-note","deep-dive",["Pulsa +","Gira K1","Gira K2"],["+","K1","K2"],"Afina el Boom a la tonalidad (A nota y Escucha)",
-   "Página 5/5: K1 A nota (Force To Note) lleva la Freq a la nota más cercana (la nota se pone ámbar); K2 Escucha deja oír solo el Boom para afinarlo a oído. Pon la nota de la tónica del tema (los presets «Boom in A/C/D/E/G» ya vienen afinados).",
+ F("bh-note","deep-dive",["Pulsa +","Gira K1","Gira K2","Gira K3"],["+","K1","K2","K3"],"Afina el Boom a la tonalidad (Nota, Octava y Escucha)",
+   "Elige la nota en la página 4/5 (K2 Nota) y, en la 5/5, K1 Octava: 1 = de C1 (32,7 Hz) a B1 (61,7 Hz), 2 = de C2 (65,4 Hz) a B2 (123,5 Hz). K3 Escucha deja oír solo el Boom para comprobarlo. Pon la tónica del tema (los presets «Boom in A/C/D/E/G» ya vienen en su nota). Con Nota = HZ se elige por frecuencia (K2 Freq de la 5/5, 30–90 Hz) como en el Drum Buss.",
    "Pantalla de BoomHead, página 5/5.","LEEME.txt › Qué hace cada cosa",
    "Acuérdate de apagar Escucha: si no, solo suena el Boom."),
  F("bh-out","deep-dive",["Pulsa +","Gira K2","Gira K3"],["+","K2","K3"],"Output y Dry/Wet (compresión en paralelo)",
    "Página 3/5: K2 Output (−40 a +3 dB) y K3 Dry/Wet. Con Dry/Wet a 30–50 % mezclas la batería original con la machacada, como una compresión en paralelo.",
    "Pantalla de BoomHead, página 3/5.","LEEME.txt › Qué hace cada cosa"),
  F("bh-akai","essential",["Pulsa KNOB FX","Mantén SHIFT","Gira K1"],["KNOB FX","SHIFT","K1","K2","K3"],"BoomHead sin Melodee (firmware de Akai)",
-   "Con el firmware 1.4 o posterior: MIDI Config › Dev Enhancements (Beta) › activa Dev Enhancements y Custom Plug-In Support; copia la carpeta «Sampled Head - VST - BoomHead» del zip BoomHead-1.0.0-mpc-akai a «VST2 Plugins» en la raíz de la microSD. Sale al final de FX Select como Knob FX (y en Input FX). Mandos: K1 Drive, K2 Crunch, K3 Boom; con SHIFT: Transients, Damp, Dry/Wet.",
+   "Con el firmware 1.4 o posterior: MIDI Config › Dev Enhancements (Beta) › activa Dev Enhancements y Custom Plug-In Support; copia la carpeta «Sampled Head - VST - BoomHead» del zip BoomHead-1.1.0-mpc-akai a «VST2 Plugins» en la raíz de la microSD. Sale al final de FX Select como Knob FX (y en Input FX). Mandos: K1 Drive, K2 Crunch, K3 Boom; con SHIFT: Transients, Damp, Dry/Wet.",
    "MPC Sample con el firmware de Akai.","LEEME.txt (versión Akai)",
    "Lo demás queda fijo en los valores de fábrica (Comp encendido, Medium, 50 Hz). Para el tipo de Drive, la Freq o los presets usa la versión de Melodee.", dev='mpc'),
  F("bh-web","deep-dive",["Toca USB"],["USB"],"BoomHead en el navegador y en las apps",
@@ -59,7 +59,7 @@ recetas = [
    ["bh-presets","Carga «Punchy Driven» o «Instant Mayhem» y escucha."],["bh-drive","Ajusta Drive y Trim hasta que el medidor O no se ponga rojo."],
    ["bh-out","Baja Dry/Wet si quieres que se oiga más la batería original."]]},
  {"dev":"mpcm","id":"bh-boom-key","title":"Bombo afinado a la tonalidad","desc":"El Boom de BoomHead en la nota del tema.","steps":[
-   ["bh-boom","Sube Boom (página 4/5)."],["bh-note","Activa A nota y gira Freq hasta la tónica (o carga Boom in A/C/D/E/G)."],
+   ["bh-boom","Sube Boom (página 4/5)."],["bh-note","Elige la tónica con Nota y la Octava (o carga Boom in A/C/D/E/G)."],
    ["bh-note","Comprueba con Escucha y apágala."],["bh-boom","Ajusta Decay para que la cola no se emborrone."]]},
  {"dev":"mpcm","id":"bh-room","title":"Quitar sala a una batería","desc":"Menos ambiente y más seco, sin tocar el bombo.","steps":[
    ["bh-presets","Carga «Drum Softener» o empieza de «Inicio»."],["bh-transients","Lleva Transients a negativo (−40 % a −70 %)."],
