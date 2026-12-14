@@ -25,6 +25,7 @@ Hacer en la próxima versión común (la que siga a 26.12.39), antes de subir el
 Nota: las fichas antiguas y ScratchHead siguen diciendo «patrón» y «secuencia». La ficha `mld15-clips` explica que se renombraron, así que no hace falta cambiarlas todas.
 
 ## Historial
+- **26.12.49** (14-12-2026): PumpHead 1.1 (bombeo sin clic): `tools/pumphead_chuleta.py` al día (`ph-sidechain`, zips 1.1.0).
 - **26.12.46** (14-12-2026): BoomHead 1.1 (Boom por nota): `tools/boomhead_chuleta.py` al día (`bh-pages`, `bh-boom`, `bh-note`, receta `bh-boom-key`, zips 1.1.0).
 - **26.12.45** (13-12-2026): **PumpHead** (bombo + secuenciador + sidechain): `tools/pumphead_chuleta.py` (idempotente, quita `ph-*`) añade 12 fichas en «PumpHead (bombo y sidechain)» (11 de Melodee y `ph-akai` del firmware de Akai), 3 recetas (`ph-first`, `ph-loop`, `ph-beat`), 4 términos e icono 💓.
 - **26.12.44** (13-12-2026): ficha `bh-web` al día (BoomHead dentro de TonoPad, SampledHead App y CrazyHead).
