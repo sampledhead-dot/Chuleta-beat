@@ -11,20 +11,15 @@ Chuleta de atajos y recetas para samplers y aparatos (SP-404MKII, MPC Sample con
 
 ## Reglas permanentes
 - **Móvil y zoom (regla de todas las apps de Sampled Head, desde 26.12.7)**: toda zona que se pueda ampliar (rejillas, piano roll, formas de onda, secuenciadores…) se amplía pellizcando con dos dedos y se desplaza con dos dedos; un dedo sigue editando. En el móvil (desde 360 px de ancho): una vista cada vez con pestañas grandes abajo, botones de ~44 px, textos de 12 px o más, etiquetas estrechas, lo poco usado tras «⋯ Más» y nada cortado. Probar con tamaños de móvil y gestos de dos dedos. Detalle en la hoja de SH-apps («Móvil y zoom — REGLA»).
-- **Melodee**: en cada actualización de Chuleta Beat, revisar el repositorio keremimo/melodee-sample (CHANGELOG.md y docs/GUIDE.md) por si hay versión nueva o cambios, y actualizar las fichas `mpcm` y `DEVS.mpcm.sub`/`fw` (petición del usuario, 27-11-2026). Última revisada: 0.10.1 (28-11-2026, commit 2e55369; revisada en la 1.8.0).
+- **Melodee**: en cada actualización de Chuleta Beat, revisar el repositorio keremimo/melodee-sample (CHANGELOG.md y docs/GUIDE.md) por si hay versión nueva o cambios, y actualizar las fichas `mpcm` y `DEVS.mpcm.sub`/`fw` (petición del usuario, 27-11-2026). Última revisada: 0.18.0 (15-12-2026, commit 6898fa6).
 - Cada actualización sube la versión (visible en la app y en el nombre de la caché).
 - Entrega numerada en zip (`chuleta-beat-vX.zip` con carpeta `chuleta-beat-vX`), versión standalone de un solo archivo, informe de error `.txt` y esta hoja.
 - **Zona segura:** nada interactivo en la franja de la hora, la batería o la cámara: la cabecera usa `env(safe-area-inset-top)`.
 
-## PENDIENTE PARA LA SIGUIENTE VERSIÓN (apuntado el 12-12-2026)
-Hacer en la próxima versión común (la que siga a 26.12.39), antes de subir el número:
-1. **Melodee 0.11.0 → 0.15.1** (preparado, sin publicar): `python3 tools/melodee_015_chuleta.py index.html`. Es idempotente: primero quita `mld11-*`…`mld15-*` y la receta `mld15-r-fill` y luego los vuelve a añadir. Añade 45 fichas `mld11-*`…`mld15-*` (con «Nuevo en Melodee versión 0.1x.y»), la receta `mld15-r-fill` y pone `DEVS.mpcm.sub`/`fw` en «Melodee 0.15.1». Actualiza además 6 fichas antiguas cuyos controles cambiaron: `mld-project` (B1 SAVE, SHIFT + B1 SAVE AS, SHIFT + B2 Autosave), `mld-seq-held` (cada pad lanza y un pad mantenido encadena; el clip espera al final), `mld-seq` (escenas apagadas de serie; patrones → clips, secuencias → escenas), `mld-browser-trim` (K1 START / K2 END), `mld-save-sample` (ya no pide nombre) y `mld-rec-pad` (Record e Input Config en una página). Probado el 12-12-2026 en Chrome headless a 390 y 1280 px sobre la 26.12.39: sin errores, sin ids repetidos y sin recetas rotas.
-2. Revisar de nuevo el CHANGELOG de keremimo/melodee-sample por si hay versiones posteriores a la 0.15.1, y añadirlas.
-3. Añadir la entrada al historial y a las Novedades de la app, pasar «Última revisada» de la regla de Melodee a 0.15.1 y borrar este apartado.
-
 Nota: las fichas antiguas y ScratchHead siguen diciendo «patrón» y «secuencia». La ficha `mld15-clips` explica que se renombraron, así que no hace falta cambiarlas todas.
 
 ## Historial
+- **26.12.54** (15-12-2026): **Melodee 0.18.0** (revisado el repositorio keremimo/melodee-sample, commit 6898fa6). `tools/melodee_015_chuleta.py` (0.11.0–0.15.1, 45 fichas) y `tools/melodee_018_chuleta.py` (0.15.2–0.18.0, idempotente, quita `mld152-`, `mld153-`, `mld16-`, `mld17-`, `mld171-`, `mld18-`): 29 fichas nuevas (MOVE CLIP, STAR y RECENT, SAVE AS que pregunta, Pad colours Vivid, marcas de 6 dB, LOAD KIT, MIDI FX STRUM/ECHO/SCALE/RANDOM y plugins MIDI FX, MIDI FX en kits, pedales del Looper, grabar mutes, efectos de la entrada, SAVE AS con carpeta, FIND, STEMS MAKE, nombres tipo teléfono…), receta `mld16-r-pedal`, ficha `mld-rec-pad` al día, máquina en «Melodee 0.18.0». 239 fichas de Melodee.
 - **26.12.49** (14-12-2026): PumpHead 1.1 (bombeo sin clic): `tools/pumphead_chuleta.py` al día (`ph-sidechain`, zips 1.1.0).
 - **26.12.46** (14-12-2026): BoomHead 1.1 (Boom por nota): `tools/boomhead_chuleta.py` al día (`bh-pages`, `bh-boom`, `bh-note`, receta `bh-boom-key`, zips 1.1.0).
 - **26.12.45** (13-12-2026): **PumpHead** (bombo + secuenciador + sidechain): `tools/pumphead_chuleta.py` (idempotente, quita `ph-*`) añade 12 fichas en «PumpHead (bombo y sidechain)» (11 de Melodee y `ph-akai` del firmware de Akai), 3 recetas (`ph-first`, `ph-loop`, `ph-beat`), 4 términos e icono 💓.
