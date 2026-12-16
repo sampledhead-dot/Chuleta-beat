@@ -19,6 +19,7 @@ Chuleta de atajos y recetas para samplers y aparatos (SP-404MKII, MPC Sample con
 Nota: las fichas antiguas y ScratchHead siguen diciendo «patrón» y «secuencia». La ficha `mld15-clips` explica que se renombraron, así que no hace falta cambiarlas todas.
 
 ## Historial
+- **26.12.61** (16-12-2026): ScratchHead 1.3 (modo del pad de corte con el encoder): `tools/scratchhead_chuleta.py` al día (`sh-xf-settings`, receta `sh-transformer`).
 - **26.12.54** (15-12-2026): **Melodee 0.18.0** (revisado el repositorio keremimo/melodee-sample, commit 6898fa6). `tools/melodee_015_chuleta.py` (0.11.0–0.15.1, 45 fichas) y `tools/melodee_018_chuleta.py` (0.15.2–0.18.0, idempotente, quita `mld152-`, `mld153-`, `mld16-`, `mld17-`, `mld171-`, `mld18-`): 29 fichas nuevas (MOVE CLIP, STAR y RECENT, SAVE AS que pregunta, Pad colours Vivid, marcas de 6 dB, LOAD KIT, MIDI FX STRUM/ECHO/SCALE/RANDOM y plugins MIDI FX, MIDI FX en kits, pedales del Looper, grabar mutes, efectos de la entrada, SAVE AS con carpeta, FIND, STEMS MAKE, nombres tipo teléfono…), receta `mld16-r-pedal`, ficha `mld-rec-pad` al día, máquina en «Melodee 0.18.0». 239 fichas de Melodee.
 - **26.12.49** (14-12-2026): PumpHead 1.1 (bombeo sin clic): `tools/pumphead_chuleta.py` al día (`ph-sidechain`, zips 1.1.0).
 - **26.12.46** (14-12-2026): BoomHead 1.1 (Boom por nota): `tools/boomhead_chuleta.py` al día (`bh-pages`, `bh-boom`, `bh-note`, receta `bh-boom-key`, zips 1.1.0).
