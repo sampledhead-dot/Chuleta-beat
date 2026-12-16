@@ -3,7 +3,7 @@ import json, sys, re
 P = sys.argv[1]
 s = open(P, encoding='utf-8').read()
 CAT = 'ScratchHead (scratch)'
-SRC = 'ScratchHead 1.3 (Sampled Head)'
+SRC = 'ScratchHead 1.4 (Sampled Head)'
 def F(id, tier, combo, buttons, action, goal, context='', ref='', caveat=None):
     e = {"id": id, "dev": "mpcm", "category": CAT, "tier": tier, "combo": combo, "action": action, "goal": goal,
          "context": context, "src": SRC, "ref": ref, "buttons": buttons}
@@ -49,20 +49,20 @@ fichas = [
    "PANEL de ScratchHead.","LEEME.txt › Tocar",
    "El botón LOOP de la MPC es del looper de Melodee: un plug-in no puede usarlo, por eso va en MUTE."),
  F("sh-pages","essential",["Pulsa −","Pulsa +"],["−","+","K1","K2","K3"],"Páginas de mandos de ScratchHead",
-   "− / + cambian la página de K1–K3: 1/6 TOCAR (Volumen, Pitch, Recorrido) · 2/6 CORTAR (Inicio, Fin, Pitch) · 3/6 AJUSTE FINO (Inercia, Soltar, Motor) · 4/6 CROSSFADER (Al pulsar, Fundido, Pad corte) · 5/6 BANCO (Modo, Sonido, Escala) · 6/6 BANCO (Raíz, Octava, Nota sample). Viene ajustado como un Technics 1200: no hace falta tocar la 3/6.",
+   "− / + cambian la página de K1–K3: 1/7 TOCAR (Volumen, Pitch, Recorrido) · 2/7 CORTAR (Inicio, Fin, Pitch) · 3/7 AJUSTE FINO (Inercia, Soltar, Motor) · 4/7 CROSSFADER (Al pulsar, Fundido, Pad corte) · 5/7 BANCO (Modo, Sonido, Escala) · 6/7 BANCO (Raíz, Octava, Nota sample). Viene ajustado como un Technics 1200: no hace falta tocar la 3/7. · 7/7 LOOP Y TEMPO (Reproducción, Tempo, Tiempos)",
    "PANEL de ScratchHead.","LEEME.txt › Mandos"),
  F("sh-pitch","essential",["Toca PAD","Gira K2"],["PAD","K2"],"Pitch de cada pad",
-   "Toca el pad y gira K2 (Pitch, página 1/6 o 2/6): −12 a +12 semitonos, solo para ese pad. Acelera o frena el disco, como en un sampler (tono y duración a la vez). Al elegir otro pad, el mando muestra el suyo.",
+   "Toca el pad y gira K2 (Pitch, página 1/7 o 2/7): −12 a +12 semitonos, solo para ese pad. Acelera o frena el disco, como en un sampler (tono y duración a la vez). Al elegir otro pad, el mando muestra el suyo.",
    "PANEL de ScratchHead.","LEEME.txt › Mandos"),
  F("sh-cut","essential",["Pulsa +","Gira K1","Gira K2","Gira ENCODER"],["+","K1","K2","ENCODER","SHIFT"],"Corta el inicio y el fin de un pad",
-   "Página 2/6 CORTAR: K1 Inicio y K2 Fin del pad elegido, sobre su onda (inicio naranja, fin blanco). Al moverlos suena el trozo. La rueda afina el último que tocaste: 2 ms por paso, 20 ms con SHIFT. El pad, el scratch y el loop usan ese trozo: al hacer scratch el disco hace tope en el Inicio y en el Fin y no deja oír lo que has cortado.",
-   "PANEL de ScratchHead, página 2/6.","LEEME.txt › Mandos"),
+   "Página 2/7 CORTAR: K1 Inicio y K2 Fin del pad elegido, sobre su onda (inicio naranja, fin blanco). Al moverlos suena el trozo. La rueda afina el último que tocaste: 2 ms por paso, 20 ms con SHIFT. El pad, el scratch y el loop usan ese trozo: al hacer scratch el disco hace tope en el Inicio y en el Fin y no deja oír lo que has cortado.",
+   "PANEL de ScratchHead, página 2/7.","LEEME.txt › Mandos"),
  F("sh-sounds","deep-dive",["Pulsa PAD BANK"],["PAD BANK","PAD"],"Sonidos de serie de ScratchHead",
    "Un ScratchHead nuevo trae: banco A = 15 clásicos de scratch (Sonidos/clasicos; el pad 4 es el corte), banco B = escala con el bajo hip hop (Do menor pentatónica) y bancos C y D libres. Los sonidos propios y las voces siguen en Sonidos de serie para cargarlos con el navegador. Un proyecto guardado conserva sus propios pads.",
    "","LEEME.txt › Instalar"),
  F("sh-fine","deep-dive",["Pulsa +","Gira K1"],["+","K1","K2","K3"],"Ajuste fino del plato",
-   "Página 3/6: K1 Inercia (masa del plato), K2 Soltar (tiempo con el fader quieto hasta soltar el disco) y K3 Motor (lo que tarda en volver a girar; al mínimo se queda parado). De fábrica: ajuste Technics 1200.",
-   "PANEL de ScratchHead, página 3/6.","LEEME.txt › Mandos"),
+   "Página 3/7: K1 Inercia (masa del plato), K2 Soltar (tiempo con el fader quieto hasta soltar el disco) y K3 Motor (lo que tarda en volver a girar; al mínimo se queda parado). De fábrica: ajuste Technics 1200.",
+   "PANEL de ScratchHead, página 3/7.","LEEME.txt › Mandos"),
  F("sh-log","deep-dive",["Toca USB"],["USB"],"Si una muestra o carpeta no carga",
    "ScratchHead escribe Melodee/Plugins/ScratchHead/registro.txt con la tarjeta que ha encontrado, las rutas que ve y los errores (archivos que no puede leer, carpetas que no puede abrir). Ábrelo desde http://melodee.local › Files.",
    "","LEEME.txt"),
@@ -75,21 +75,21 @@ fichas = [
    "PANEL de ScratchHead, cualquier banco.","LEEME.txt › Crossfader",
    "Tocar el pad 4 no cambia el pad elegido ni el sonido que está en el plato."),
  F("sh-xf-settings","deep-dive",["Pulsa +","Gira K1","Gira K2","Gira K3"],["+","K1","K2","K3"],"Ajusta el corte: modo (encoder), fundido y pad",
-   "Más rápido (1.3): elige el pad de corte en la pantalla (púlsalo con el plato parado o llega a él con la rueda) y pulsa el encoder: cambia entre PULSAR: CORTA (de fábrica: suena y pulsar corta) y PULSAR: SUENA (en silencio y solo suena mientras pulsas, para transformers); debajo del nombre se ve el modo. También en la página 4/6 CROSSFADER: K1 Al pulsar = CORTA o ABRE. K2 Fundido = lo que tarda en cerrar o abrir, de 0,3 a 10 ms (1,5 ms de fábrica; menos = más seco). K3 Pad corte = qué posición hace de corte en los cuatro bancos (pad 1 a 16), o NINGUNO.",
-   "PANEL de ScratchHead, página 4/6.","LEEME.txt › Mandos"),
+   "Más rápido (1.3): elige el pad de corte en la pantalla (púlsalo con el plato parado o llega a él con la rueda) y pulsa el encoder: cambia entre PULSAR: CORTA (de fábrica: suena y pulsar corta) y PULSAR: SUENA (en silencio y solo suena mientras pulsas, para transformers); debajo del nombre se ve el modo. También en la página 4/7 CROSSFADER: K1 Al pulsar = CORTA o ABRE. K2 Fundido = lo que tarda en cerrar o abrir, de 0,3 a 10 ms (1,5 ms de fábrica; menos = más seco). K3 Pad corte = qué posición hace de corte en los cuatro bancos (pad 1 a 16), o NINGUNO.",
+   "PANEL de ScratchHead, página 4/7.","LEEME.txt › Mandos"),
  F("sh-bank","essential",["Pulsa PAD BANK","Mantén SHIFT","Pulsa PAD BANK"],["PAD BANK","SHIFT"],"Cambia de banco (A, B, C, D)",
    "PAD BANK pasa al banco siguiente y SHIFT + PAD BANK al anterior, como en cualquier pista de Melodee. La letra del banco sale a la derecha de la rejilla de pads. De serie: A = clásicos de scratch, B = escala con el bajo, C y D libres.",
    "Pista de ScratchHead con los pads en Drums (ficha «Pads como en un kit»).","LEEME.txt › Bancos en escala"),
  F("sh-scale","essential",["Toca PAD","Pulsa +","Gira K1","Gira K2","Gira K3"],["PAD","+","K1","K2","K3"],"Convierte un banco en escala y elige su sonido",
-   "Toca un pad del banco (así ScratchHead sabe qué banco editas). Pulsa + hasta la página 5/6 BANCO: K1 Modo = ESCALA, K2 Sonido = BAJO HIP HOP, THEREMIN, LEAD G-FUNK, RHODES o PIANO (o SAMPLE), K3 Escala. Los 15 pads (todos menos el 4) tocan las notas de la escala de abajo arriba, desde la raíz en el pad 1, y el fader las scratchea: melodías a base de scratch.",
-   "PANEL de ScratchHead, página 5/6.","LEEME.txt › Bancos en escala",
+   "Toca un pad del banco (así ScratchHead sabe qué banco editas). Pulsa + hasta la página 5/7 BANCO: K1 Modo = ESCALA, K2 Sonido = BAJO HIP HOP, THEREMIN, LEAD G-FUNK, RHODES o PIANO (o SAMPLE), K3 Escala. Los 15 pads (todos menos el 4) tocan las notas de la escala de abajo arriba, desde la raíz en el pad 1, y el fader las scratchea: melodías a base de scratch.",
+   "PANEL de ScratchHead, página 5/7.","LEEME.txt › Bancos en escala",
    "Al elegir un instrumento sale «GENERANDO...» unos segundos: los sonidos se crean en la MPC. Con K1 en SUELTOS el banco recupera los sonidos sueltos que tenía."),
  F("sh-root","essential",["Pulsa +","Gira K1","Pulsa ERASE"],["+","K1","K2","K3","ERASE"],"Nota raíz y octava del banco en escala",
-   "Página 6/6 BANCO: K1 Raíz (DO…SI), K2 Octava (−1, 0, +1) y K3 Nota sample. En la pantalla del vinilo, ERASE cambia la octava de todo el banco: 0 → +1 → −1 → 0.",
+   "Página 6/7 BANCO: K1 Raíz (DO…SI), K2 Octava (−1, 0, +1) y K3 Nota sample. En la pantalla del vinilo, ERASE cambia la octava de todo el banco: 0 → +1 → −1 → 0.",
    "PANEL de ScratchHead, banco en escala.","LEEME.txt › Bancos en escala",
    "Escalas: menor y mayor pentatónica, blues, mayor, menor, dórica, mixolidia, menor armónica, frigia y cromática. Con 15 pads la pentatónica cubre 3 octavas; la mayor o la menor, algo más de 2."),
  F("sh-scale-sample","essential",["Toca PAD","Pulsa ENCODER","Gira ENCODER","Pulsa ENCODER"],["PAD","ENCODER","K3"],"Reparte un sample por la escala",
-   "En un banco en escala, toca uno de sus pads y pulsa el encoder: el .wav que elijas en el navegador se reparte por los 15 pads en la escala del banco. ScratchHead detecta su nota; si se equivoca, corrígela con K3 Nota sample (página 6/6).",
+   "En un banco en escala, toca uno de sus pads y pulsa el encoder: el .wav que elijas en el navegador se reparte por los 15 pads en la escala del banco. ScratchHead detecta su nota; si se equivoca, corrígela con K3 Nota sample (página 6/7).",
    "PANEL de ScratchHead, banco en escala.","LEEME.txt › Bancos en escala",
    "Suena más natural una octava arriba y abajo de la nota del sample; más lejos cambia de carácter."),
 ]
@@ -109,7 +109,20 @@ fichas += [
    "PANEL de ScratchHead 1.2 o posterior.","LEEME.txt › Kits de scratch de serie",
    "El pad 4 sigue siendo el corte del crossfader. Los kits están en Sonidos/kits y se cambian al actualizar el plugin: guarda tus sonidos fuera de Plugins/ScratchHead."),
 ]
+fichas += [
+ F("sh-proj","essential",["Toca PAD","Pulsa ENCODER","Pulsa ENCODER"],["PAD","ENCODER"],"Carga los sonidos de los pads de tu proyecto",
+   "Toca un pad de ScratchHead, pulsa el encoder → # INICIO → «PADS DEL PROYECTO»: salen los pads del proyecto abierto en Melodee con sus samples (si hay varias pistas, elige la pista). Un pad («A01 KICK») va al pad elegido con su trozo, su pitch y su loop; «BANCO A ENTERO EN C» pasa los 16 pads de ese banco al banco del pad elegido.",
+   "PANEL de ScratchHead 1.4 o posterior.","LEEME.txt › Novedades 1.4",
+   "Lee el proyecto guardado en la tarjeta: guarda el proyecto después de poner samples nuevos en los pads. «PROYECTOS DE MELODEE» abre cualquier otro proyecto igual."),
+ F("sh-loop-tempo","essential",["Toca PAD","Pulsa +","Gira K1","Gira K2","Gira K3"],["PAD","+","K1","K2","K3"],"Loop al tempo del proyecto",
+   "Toca el pad y pasa con + a la página 7/7 LOOP Y TEMPO: K1 Reproducción = LOOP (o ONE SHOT), K2 Tempo = STRETCH (al tempo de Melodee sin cambiar el tono) o VINILO (cambiando la velocidad), K3 Tiempos = AUTO o las negras que dura el trozo (1–64). Debajo sale su tempo y a cuánto se pone.",
+   "PANEL de ScratchHead 1.4 o posterior.","LEEME.txt › Novedades 1.4",
+   "Usa el trozo del pad (Inicio y Fin, página 2/7): recórtalo justo a los compases. El stretch suena mientras el plato gira solo; al scratchear se lee el disco tal cual."),
+]
 recetas = [
+ {"dev":"mpcm","id":"sh-proj-loop","title":"El loop de tu proyecto, en ScratchHead y al tempo","desc":"El mismo sample de los pads, sin buscarlo en la tarjeta.","steps":[
+   ["sh-proj","Guarda el proyecto; en ScratchHead toca un pad, pulsa el encoder → # INICIO → PADS DEL PROYECTO → el pad del loop."],
+   ["sh-loop-tempo","En la página 7/7 pon LOOP y Tempo = STRETCH."],["sh-scratch","Toca el pad: el loop va al tempo; muévelo con el fader para scratchearlo."]]},
  {"dev":"mpcm","id":"sh-kits-rec","title":"Scratch con los kits de serie","desc":"Cuatro bancos de efectos de scratch listos, sin preparar nada.","steps":[
    ["sh-kits","Toca C01, pulsa el encoder → # INICIO → KITS DE SCRATCH → Skratch Fu Fingers A → «> CARGAR BANCO ENTERO»."],
    ["sh-kits","Toca D01 y repite con Practice Yo Vol 1_2 A."],
@@ -128,10 +141,10 @@ recetas = [
    ["sh-xf-settings","Si lo prefieres al revés (en silencio y solo suena al pulsar): con el pad de corte elegido, pulsa el encoder (PULSAR: SUENA)."],["sh-xf-settings","Baja el Fundido para un corte más seco."]]},
  {"dev":"mpcm","id":"sh-melody","title":"Melodía scratcheada en escala","desc":"El banco B ya viene con el bajo en Do menor pentatónica.","steps":[
    ["sh-bank","Pasa al banco B con PAD BANK."],["sh-scratch","Toca un pad y scratchea la nota con el fader; cambia de pad para hacer la melodía."],
-   ["sh-root","Cambia la raíz en la página 6/6 y la octava con ERASE."],["sh-scale","Prueba otro sonido (theremin, lead G-funk, Rhodes, piano) en la página 5/6."],
+   ["sh-root","Cambia la raíz en la página 6/7 y la octava con ERASE."],["sh-scale","Prueba otro sonido (theremin, lead G-funk, Rhodes, piano) en la página 5/7."],
    ["sh-crossfader","Corta con el pad 4 para separar las notas."]]},
  {"dev":"mpcm","id":"sh-mysample","title":"Tu propio sonido en escala","desc":"Una voz, un golpe de guitarra o un scratch repartido por 15 notas.","steps":[
-   ["sh-bank","Pasa al banco C o D con PAD BANK."],["sh-scale","Toca un pad y pon K1 Modo = ESCALA en la página 5/6."],
+   ["sh-bank","Pasa al banco C o D con PAD BANK."],["sh-scale","Toca un pad y pon K1 Modo = ESCALA en la página 5/7."],
    ["sh-scale-sample","Pulsa el encoder y elige tu .wav."],["sh-root","Elige raíz y escala; corrige la nota del sample si hace falta."]]},
  {"dev":"mpcm","id":"sh-sound","title":"Preparar tus sonidos de scratch","desc":"Elige, escucha, corta y afina cada pad.","steps":[
    ["sh-assign","Abre el navegador desde el pad."],["sh-preview","Escucha antes de elegir."],["sh-cut","Deja solo el trozo que quieres."],
@@ -140,7 +153,7 @@ recetas = [
 glosario = [
  {"dev":"mpcm","term":"ScratchHead","text":"Plug-in de instrumento de Sampled Head para Melodee: cada pad pone su muestra en un plato de vinilo y el fader (como Mod Wheel) lo mueve adelante y atrás, como un Technics 1200 con slipmat."},
  {"dev":"mpcm","term":"Plato / Recorrido (ScratchHead)","text":"El plato es el disco que mueve el fader. Recorrido es cuánto disco cabe en todo el recorrido del fader (de fábrica 0,55 s)."},
- {"dev":"mpcm","term":"Pad de corte (ScratchHead)","text":"El pad 4 de cada banco de ScratchHead: no suena, corta o abre el sonido mientras lo pulsas, como el crossfader de una mesa de DJ. Se cambia en la página 4/6 CROSSFADER."},
+ {"dev":"mpcm","term":"Pad de corte (ScratchHead)","text":"El pad 4 de cada banco de ScratchHead: no suena, corta o abre el sonido mientras lo pulsas, como el crossfader de una mesa de DJ. Se cambia en la página 4/7 CROSSFADER."},
  {"dev":"mpcm","term":"Banco en escala (ScratchHead)","text":"Banco de ScratchHead cuyos 15 pads tocan las notas de una escala (raíz en el pad 1) con un instrumento generado por la app o con un sample tuyo; sirve para hacer melodías scratcheadas."},
  {"dev":"mpcm","term":"scratchhead-banco.txt (ScratchHead)","text":"Archivo que SP Bank Head deja en cada pack para ScratchHead: dice qué .wav va en cada pad (A01, A02, A03, A05…). ScratchHead 1.1 o posterior lo lee y carga el banco entero con «> CARGAR BANCO»."},
  {"dev":"mpcm","term":"Transformer (scratch)","text":"Scratch en el que el disco se mueve despacio mientras el crossfader corta y abre el sonido muy rápido; en ScratchHead se hace con el fader y el pad de corte."},
