@@ -11,7 +11,7 @@ Chuleta de atajos y recetas para samplers y aparatos (SP-404MKII, MPC Sample con
 
 ## Reglas permanentes
 - **Móvil y zoom (regla de todas las apps de Sampled Head, desde 26.12.7)**: toda zona que se pueda ampliar (rejillas, piano roll, formas de onda, secuenciadores…) se amplía pellizcando con dos dedos y se desplaza con dos dedos; un dedo sigue editando. En el móvil (desde 360 px de ancho): una vista cada vez con pestañas grandes abajo, botones de ~44 px, textos de 12 px o más, etiquetas estrechas, lo poco usado tras «⋯ Más» y nada cortado. Probar con tamaños de móvil y gestos de dos dedos. Detalle en la hoja de SH-apps («Móvil y zoom — REGLA»).
-- **Melodee**: en cada actualización de Chuleta Beat, revisar el repositorio keremimo/melodee-sample (CHANGELOG.md y docs/GUIDE.md) por si hay versión nueva o cambios, y actualizar las fichas `mpcm` y `DEVS.mpcm.sub`/`fw` (petición del usuario, 27-11-2026). Última revisada: 0.18.0 (15-12-2026, commit 6898fa6).
+- **Melodee**: en cada actualización de Chuleta Beat, revisar el repositorio keremimo/melodee-sample (CHANGELOG.md y docs/GUIDE.md) por si hay versión nueva o cambios, y actualizar las fichas `mpcm` y `DEVS.mpcm.sub`/`fw` (petición del usuario, 27-11-2026). Última revisada: 1.1.0 (22-12-2026, etiqueta v1.1.0, commit a8824c6; la rama principal puede ir por detrás: mirar las etiquetas).
 - Cada actualización sube la versión (visible en la app y en el nombre de la caché).
 - Entrega numerada en zip (`chuleta-beat-vX.zip` con carpeta `chuleta-beat-vX`), versión standalone de un solo archivo, informe de error `.txt` y esta hoja.
 - **Zona segura:** nada interactivo en la franja de la hora, la batería o la cámara: la cabecera usa `env(safe-area-inset-top)`.
@@ -19,6 +19,7 @@ Chuleta de atajos y recetas para samplers y aparatos (SP-404MKII, MPC Sample con
 Nota: las fichas antiguas y ScratchHead siguen diciendo «patrón» y «secuencia». La ficha `mld15-clips` explica que se renombraron, así que no hace falta cambiarlas todas.
 
 ## Historial
+- **26.12.95** (24-12-2026): **Melodee 1.1.0** (revisado keremimo/melodee-sample, etiqueta v1.1.0): `tools/melodee_110_chuleta.py` (0.18.1–1.1.0, idempotente, quita `mld100-`…`mld110-`): 19 fichas nuevas (Get more, módulos de Schwung, Record to notes y LIVE, internet por Ethernet o iPhone, loops Ping-pong y Quantum, sidechain en plugins, FILE SHARING apagado de serie…), 2 corregidas (`mld-save-sample`, `mld14-save-sample`) y 2 recetas.
 - **26.12.64** (16-12-2026): ScratchHead 1.4: `tools/scratchhead_chuleta.py` con `sh-proj`, `sh-loop-tempo` y la receta `sh-proj-loop`; páginas de mandos x/7.
 - **26.12.63** (16-12-2026): TunerHead (antes SampledHead Tuner) y BassHead 1.1: `tools/tunerhead_chuleta.py` (11 fichas `tn-`, 3 recetas, 2 términos; categoría «TunerHead (afinador, acordes y escala)», icono 🎯).
 - **26.12.61** (16-12-2026): ScratchHead 1.3 (modo del pad de corte con el encoder): `tools/scratchhead_chuleta.py` al día (`sh-xf-settings`, receta `sh-transformer`).
